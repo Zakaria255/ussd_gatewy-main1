@@ -1,0 +1,1 @@
+function u(t,e,r){let n=e.value??"",s=t.selectionStart??n.length,a=t.selectionEnd??s,o=n.slice(0,s)+r+n.slice(a);e.setValue(o),e.markAsDirty(),t.value=o;let c=s+r.length;t.focus(),t.setSelectionRange(c,c)}export{u as a};

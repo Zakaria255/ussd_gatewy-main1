@@ -1,0 +1,180 @@
+# Snapyool backend. Every changeable value is a typed sny.* property below, validated at start-up
+# (config/*Settings records); the comment next to each says what it does. Override any of them with an
+# application.yml next to the jar, an environment variable (SNY_AUTH_LOGIN_MAXFAILURES) or --sny.x=y, then restart.
+# Secrets come from the environment only.
+server:
+  port: ${SNY_PORT:8087}
+  servlet:
+    context-path: ${SNY_CONTEXT_PATH:/}
+  tomcat:
+    max-swallow-size: 2MB
+    max-http-form-post-size: 2MB
+
+spring:
+  application:
+    name: snapyool-backend
+  config:
+    import: optional:file:.env.properties                # local convenience file in the working directory, never committed
+  datasource:
+    url: ${SNY_DB_URL:jdbc:sqlserver://localhost:1433;databaseName=SNAPYOOL;encrypt=false;trustServerCertificate=true}
+    username: ${SNY_DB_USER:}
+    password: ${SNY_DB_PASSWORD:}
+    hikari:
+      connection-timeout: 10000
+      maximum-pool-size: 10
+  flyway:
+    # Only schema sny and its own history; nothing of Snapyool lives outside it
+    schemas: sny
+    default-schema: sny
+    table: flyway_schema_history
+    create-schemas: true                                 # V1100 then hands schema sny to dbo
+    # Migration login; falls back to the application login
+    user: ${SNY_FLYWAY_USER:${SNY_DB_USER:}}
+    password: ${SNY_FLYWAY_PASSWORD:${SNY_DB_PASSWORD:}}
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    out-of-order: false
+    clean-disabled: true
+    placeholder-replacement: false                       # procedure texts are never rewritten
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: false
+  web:
+    resources:
+      add-mappings: false                                # PortalHostingConfig is the only static file handler
+  servlet:
+    multipart:
+      enabled: false                                     # the gateway has no uploads
+  task:
+    scheduling:
+      pool:
+        size: 5                                          # jobs never block each other (one per job)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: false
+
+sny:
+  environment: DEV                                       # DEV allows http:// callback URLs; anything else is production
+  jwt-secret: ${SNY_JWT_SECRET:}                         # >= 64 bytes, startup fails otherwise
+  pin-key: ${SNY_PIN_KEY:}                               # Base64 of 32 bytes (provider PINs)
+  callback-key: ${SNY_CALLBACK_KEY:}                     # Base64 of 32 bytes (callback secrets)
+  log:
+    api-level: INFO                                      # sny.apiLog: OFF, ERROR (status >= 400), INFO, DEBUG (bodies)
+    api-body-max-chars: 4000
+    outbound-body-max-chars: 4000
+  auth:
+    bcrypt-cost: 12                                      # 4..31; existing hashes keep their own cost
+    clock-skew: PT30S                                    # tolerated clock difference on exp and iat
+    access-token:
+      system-seconds: 900
+      admin-seconds: 900                                 # portal users
+      device-seconds: 600
+    session:
+      device-absolute-days: 30                           # a phone signs in again after this
+      admin-absolute-hours: 12                           # longest portal session
+      admin-idle-minutes: 60                             # a portal session without a refresh this long ends
+      retention-days: 30                                 # ended sessions are deleted after this
+    login:
+      max-failures: 5                                    # failed sign-ins before the login is locked
+      lock-minutes: 15
+    password:
+      generated-length: 24                               # 16..72; machine and phone passwords are only generated
+      min-length: 12                                     # policy of the password a portal user chooses (U-AUTH.08)
+      max-length: 64                                     # 8..72, and at most 72 UTF-8 bytes
+      require-letter: true
+      require-digit: true
+      forbid-username: true                              # the password must not contain the username
+    portal-cookie:
+      name: sny_portal_refresh                           # the HttpOnly refresh cookie of the portal session
+      secure: ${SNY_COOKIE_SECURE:true}                  # false only for local development over plain HTTP
+  rate-limit:
+    enabled: true
+    sign-in-per-minute-per-ip: 20                        # U-AUTH.01/05; in buckets of their own U-AUTH.02 and 06/07
+    sign-in-per-minute-per-username: 5                   # U-AUTH.01 and U-AUTH.05
+    user-per-minute: 1200                                # every signed-in call, per user
+  api:
+    page-default-size: 20
+    page-max-size: 100
+    max-body-bytes: 1048576                              # a longer JSON body answers KPU-4013 before it is read
+    trusted-proxies: 127.0.0.1,::1,0:0:0:0:0:0:0:1       # peers whose X-Forwarded-* headers are trusted
+  device:
+    online-seconds: 120                                  # a phone is online when seen within this
+    heartbeat-seconds: 30                                # sent to the phones (U-DEV.01)
+    claim-poll-seconds: 5                                # sent to the phones
+    ussd-step-timeout-seconds: 30                        # sent to the phones
+    sms-batch-size: 20                                   # most messages per U-DEV.03 call
+    ussd-send-labels: send,ok,dir,haa,yes                # button texts the phone presses to send
+    ussd-cancel-labels: cancel,close,xir,maya,no         # button texts that close a dialog
+    silent-seconds: 180                                  # a running job without a step result this long is ended
+  template:
+    regex-max-length: 1000                               # at most 1000 (the column size)
+    regex-timeout-millis: 200
+    text-max-chars: 2000
+  flow:
+    max-steps: 30
+  payout:
+    expiry-minutes: 30
+    max-attempts: 2
+    confirmation-timeout-minutes: 15
+  name-check:
+    expiry-minutes: 5
+    max-attempts: 2
+    wait-max-seconds: 45
+    wait-poll-millis: 500
+  payin:
+    expiry-minutes: 30
+    match-grace-seconds: 120                             # phone clock lag allowed when matching
+  message:
+    process-batch-size: 50
+    process-max-attempts: 5
+    process-inline: true                                 # process forwarded messages at once
+    received-warn-minutes: 5
+  callback:
+    max-attempts: 8
+    retry-base-seconds: 30                               # delay = base x 2^(attempt - 1)
+    retry-max-seconds: 3600
+    connect-timeout-millis: 5000
+    read-timeout-millis: 15000
+    batch-size: 20
+    lease-seconds: 60
+  portal:
+    hashed-file-max-age: P365D                           # browsers keep the portal's hashed files this long
+  cache:
+    max-age: PT10M                                      # safety net only; sny.cacheVersion is the real trigger
+    access-check-seconds: 10                             # a disabled login is refused at most this late elsewhere
+  jobs:
+    cache-version:
+      enabled: true
+      initial-delay: PT30S
+      delay: PT30S
+    session-purge:
+      enabled: true
+      initial-delay: PT5M
+      delay: PT1H
+    transaction-expiry:
+      enabled: true
+      initial-delay: PT30S
+      delay: PT30S
+      batch-size: 100
+    callback-delivery:
+      enabled: true
+      initial-delay: PT20S
+      delay: PT5S
+    message-processing:
+      enabled: true
+      initial-delay: PT20S
+      delay: PT5S
+
+logging:
+  level:
+    root: INFO
+    com.snapyool.gateway: INFO
