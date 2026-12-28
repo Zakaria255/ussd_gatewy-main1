@@ -1,0 +1,5 @@
+{
+  "id": "U-DEV.07",
+  "contractShape": "{transactionStatus}",
+  "data": {"transactionStatus": "string"}
+}

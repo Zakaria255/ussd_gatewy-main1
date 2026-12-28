@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KaamilPay palette (admin portal design system): surface-2 page background, brand green for the icon. -->
+    <color name="agent_window_background">#F5F7FB</color>
+    <color name="agent_icon_background">#1B7D36</color>
+    <color name="agent_icon_foreground">#FFFFFF</color>
+</resources>

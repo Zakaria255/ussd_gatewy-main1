@@ -1,0 +1,5 @@
+{
+  "id": "U-DEV.03",
+  "contractShape": "{results: [{index, messageId, isDuplicate}]}",
+  "data": {"results": [{"index": "number", "messageId": "number", "isDuplicate": "boolean"}]}
+}

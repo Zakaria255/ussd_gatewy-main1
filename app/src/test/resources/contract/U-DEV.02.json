@@ -1,0 +1,5 @@
+{
+  "id": "U-DEV.02",
+  "contractShape": "{profileVersion, serverTime}",
+  "data": {"profileVersion": "number", "serverTime": "instant"}
+}

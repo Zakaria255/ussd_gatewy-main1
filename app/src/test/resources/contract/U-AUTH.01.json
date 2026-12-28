@@ -1,0 +1,21 @@
+{
+  "id": "U-AUTH.01",
+  "contractShape": "Session",
+  "data": {
+    "tokenType": "string",
+    "accessToken": "string",
+    "accessTokenExpiresAt": "instant",
+    "refreshToken": "string|null",
+    "refreshTokenExpiresAt": "instant|null",
+    "user": {
+      "id": "number",
+      "username": "string",
+      "fullName": "string",
+      "userType": "string",
+      "clientId": "number|null",
+      "clientCode": "string|null",
+      "deviceId": "number|null",
+      "deviceCode": "string|null"
+    }
+  }
+}

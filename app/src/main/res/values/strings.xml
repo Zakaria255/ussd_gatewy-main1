@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KaamilPay agent</string>
+    <string name="accessibility_service_label">KaamilPay agent USSD reader</string>
+    <string name="accessibility_service_description">Reads the USSD menus of the phone app and types the steps the KaamilPay gateway sends. It reads nothing else.</string>
+
+    <!-- Notification (Pu7-D-5) -->
+    <string name="notification_channel_name">Agent status</string>
+    <string name="notification_title">KaamilPay agent is running</string>
+    <string name="notification_online">Online, waiting for work</string>
+    <string name="notification_offline">Gateway not reachable, retrying</string>
+    <string name="notification_running_job">Running %1$s, step %2$d of %3$d</string>
+
+    <!-- Sign-in (Pu7-D-4) -->
+    <string name="sign_in_title">Sign in this phone</string>
+    <string name="sign_in_hint">Type the phone login an operator gave you. The first sign-in binds the login to this phone.</string>
+    <string name="sign_in_username">Login</string>
+    <string name="sign_in_password">Password</string>
+    <string name="sign_in_button">Sign in</string>
+    <string name="sign_in_working">Signing in…</string>
+    <string name="sign_in_wrong_credentials">Login or password is incorrect.</string>
+    <string name="sign_in_locked">Too many failed attempts. Try again later.</string>
+    <string name="sign_in_bound">This login is bound to another phone. Ask an operator to unbind it.</string>
+    <string name="sign_in_disabled">This login, this phone or its client is switched off. Ask an operator.</string>
+    <string name="sign_in_not_device">This is not a cashier phone login.</string>
+    <string name="sign_in_no_connection">The gateway cannot be reached. Check the data connection and try again.</string>
+    <string name="sign_in_refused">The gateway refused the sign-in: %1$s</string>
+    <string name="signed_out_session_ended">Session ended. Please sign in again.</string>
+    <string name="signed_out_disabled">An operator switched this login or phone off.</string>
+    <string name="signed_out_bound">This login is now bound to another phone.</string>
+
+    <!-- Set-up checklist (Pu7-D-13) -->
+    <string name="setup_title">Set up this phone</string>
+    <string name="setup_hint">Every row must be green before the phone can work.</string>
+    <string name="setup_sms">Receive SMS</string>
+    <string name="setup_sms_detail">Needed to forward provider SMS to the gateway.</string>
+    <string name="setup_call">Make phone calls</string>
+    <string name="setup_call_detail">Needed to dial the USSD menus.</string>
+    <string name="setup_accessibility">USSD reader (accessibility)</string>
+    <string name="setup_accessibility_detail">Switch on \"KaamilPay agent USSD reader\". On Android 13 and later, first allow restricted settings in the app info (⋮ menu).</string>
+    <string name="setup_notifications">Notifications</string>
+    <string name="setup_notifications_detail">Shows that the agent is running.</string>
+    <string name="setup_battery">Run in the background</string>
+    <string name="setup_battery_detail">Allow the agent to ignore battery optimisation so it keeps working with the screen off.</string>
+    <string name="setup_sim">Default SIM</string>
+    <string name="setup_sim_detail">Make the cashier SIM the default for calls (Settings › SIM). The provider\'s SMS must arrive on this phone.</string>
+    <string name="setup_grant">Grant</string>
+    <string name="setup_open">Open</string>
+    <string name="setup_done">Done</string>
+
+    <!-- Status (Pu7-D-14) -->
+    <string name="tab_status">Status</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_about">About</string>
+    <string name="status_device">Device</string>
+    <string name="status_client">Client</string>
+    <string name="status_capabilities">Can do</string>
+    <string name="status_capability_payout">Pay-outs</string>
+    <string name="status_capability_name_check">Name checks</string>
+    <string name="status_capability_sms">SMS from %1$s</string>
+    <string name="status_capability_none">Nothing yet (profile not loaded)</string>
+    <string name="status_ussd_phone">USSD SIM</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_last_heartbeat">Last heartbeat %1$s</string>
+    <string name="status_never">never</string>
+    <string name="status_outbox">SMS waiting to be sent</string>
+    <string name="status_current_job">Current job</string>
+    <string name="status_no_job">None</string>
+    <string name="status_job_line">%1$s %2$s, step %3$d of %4$d</string>
+    <string name="status_pause_jobs">Run pay-outs and name checks</string>
+    <string name="status_pause_sms">Forward SMS</string>
+    <string name="status_sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out this phone?</string>
+    <string name="sign_out_message">The phone stops working until someone signs in again.</string>
+    <string name="sign_out_outbox_warning">%1$d SMS are still waiting. They stay on the phone and are sent after the next sign-in of the same login; another login deletes them.</string>
+    <string name="sign_out_confirm">Sign out</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Activity -->
+    <string name="activity_empty">Nothing happened yet.</string>
+
+    <!-- About -->
+    <string name="about_version">App version</string>
+    <string name="about_gateway">Gateway</string>
+    <string name="about_install_id">Install id</string>
+    <string name="about_note">Side-loaded cashier app of the KaamilPay USSD gateway. It stores no password and no PIN.</string>
+</resources>

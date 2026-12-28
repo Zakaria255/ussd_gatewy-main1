@@ -1,0 +1,5 @@
+{
+  "id": "U-DEV.04",
+  "contractShape": "{job: Job | null}",
+  "data": {"job": {"$nullable": true, "transactionId": "number", "transactionReference": "string", "type": "string", "attemptNumber": "number", "providerCode": "string", "steps": [{"stepNumber": "number", "stepType": "string", "inputValue": "string|null", "isSecret": "boolean"}], "nextStepNumber": "number|null"}}
+}

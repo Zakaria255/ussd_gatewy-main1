@@ -1,0 +1,5 @@
+{
+  "id": "U-DEV.05",
+  "contractShape": "StepVerdict",
+  "data": {"stepNumber": "number", "verdict": "string", "nextAction": "string", "nextStepNumber": "number|null", "transactionStatus": "string"}
+}

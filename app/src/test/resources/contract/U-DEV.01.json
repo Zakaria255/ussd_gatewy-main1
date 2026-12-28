@@ -1,0 +1,5 @@
+{
+  "id": "U-DEV.01",
+  "contractShape": "DeviceProfile",
+  "data": {"deviceCode": "string", "name": "string", "clientCode": "string", "ussd": {"$nullable": true, "providerCode": "string", "phoneNumber": "string", "canExecutePayout": "boolean", "canExecuteNameCheck": "boolean", "isPinSet": "boolean"}, "payinListeners": [{"providerCode": "string", "senderIds": ["string"], "walletPhoneNumber": "string"}], "settings": {"heartbeatSeconds": "number", "claimPollSeconds": "number", "ussdStepTimeoutSeconds": "number", "smsBatchSize": "number", "ussdSendLabels": ["string"], "ussdCancelLabels": ["string"]}, "profileVersion": "number"}
+}

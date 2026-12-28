@@ -1,0 +1,14 @@
+{
+  "id": "U-AUTH.04",
+  "contractShape": "UserProfile",
+  "data": {
+    "id": "number",
+    "username": "string",
+    "fullName": "string",
+    "userType": "string",
+    "clientId": "number|null",
+    "clientCode": "string|null",
+    "deviceId": "number|null",
+    "deviceCode": "string|null"
+  }
+}

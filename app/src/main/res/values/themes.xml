@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window theme only; colours of the screens live in ui/theme (Compose, KaamilPay palette, no yellow). -->
+    <style name="Theme.KaamilPayAgent" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/agent_window_background</item>
+    </style>
+</resources>
